@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workday Calculator – Add Business Days to Any Date</title>
+  <meta name="description" content="Free online workday calculator. Add or subtract business days from any date. Skip weekends automatically. Perfect for deadlines, projects, and payroll.">
+  <meta name="keywords" content="workday calculator,business days calculator,add working days,10 working days from today,deadline calculator">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      color: #333;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #222;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      margin-top: 5px;
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #111;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Workday Calculator</h1>
+    <p>Quickly calculate the end date after adding or subtracting business days.</p>
+
+    <label for="startDate">Start Date:</label>
+    <input type="date" id="startDate">
+
+    <label for="days">Number of Workdays:</label>
+    <input type="number" id="days" placeholder="e.g., 10">
+
+    <button onclick="calculateWorkdays()">Calculate</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <footer>
+    <p>© <span id="year"></span> Workday Calculator | Simple business days calculator</p>
+  </footer>
+
+  <script>
+    function calculateWorkdays() {
+      const startDateInput = document.getElementById('startDate').value;
+      const daysInput = parseInt(document.getElementById('days').value);
+      const resultDiv = document.getElementById('result');
+
+      if (!startDateInput || isNaN(daysInput)) {
+        resultDiv.textContent = "Please enter a valid date and number of days.";
+        return;
+      }
+
+      let currentDate = new Date(startDateInput);
+      let daysAdded = 0;
+
+      while (daysAdded < Math.abs(daysInput)) {
+        currentDate.setDate(currentDate.getDate() + (daysInput > 0 ? 1 : -1));
+        if (currentDate.getDay() !== 0 && currentDate.getDay() !== 6) {
+          daysAdded++;
+        }
+      }
+
+      resultDiv.textContent = `${daysInput} workdays from ${startDateInput} is ${currentDate.toDateString()}`;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
